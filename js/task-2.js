@@ -1,34 +1,29 @@
-const getUsersWithFriend = (users, friendName) => users.filter(a => a.friends.includes(friendName));
-  const allUsers = [
-    {
-      name: "Moore Hensley",
-      friends: ["Sharron Pace"]
-    },
-    {
-      name: "Sharlene Bush",
-      friends: ["Briana Decker", "Sharron Pace"]
-    },
-    {
-      name: "Ross Vazquez",
-      friends: ["Marilyn Mcintosh", "Padilla Garrison", "Naomi Buckner"]
-    },
-    {
-      name: "Elma Head",
-      friends: ["Goldie Gentry", "Aisha Tran"]
-    },
-    {
-      name: "Carey Barr",
-      friends: ["Jordan Sampson", "Eddie Strong"]
-    },
-    {
-      name: "Blackburn Dotson",
-      friends: ["Jacklyn Lucas", "Linda Chapman"]
-    },
-    {
-      name: "Sheree Anthony",
-      friends: ["Goldie Gentry", "Briana Decker"]
-    }
-  ];
-  console.log(getUsersWithFriend(allUsers, "Briana Decker"));
-  console.log(getUsersWithFriend(allUsers, "Goldie Gentry"));
-  console.log(getUsersWithFriend(allUsers, "Adrian Cross")); // []
+class Storage {
+  // приватна властивість
+  #items = [];
+// constructor приймає початковий масив і записує його у властивість
+  constructor(item) {
+    this.#items = item;
+  }
+  // повертаєм значення масиву
+  getItems() {
+    return this.#items;
+  }
+// додаєм в масив
+  addItem(newItem) {
+    this.#items.push(newItem);
+  }
+// видаляєм з масиву
+  removeItem(itemToRemove) {
+    // перебір фільтром чи є itemToRemove в масиві якщо на поточній ітерації нема то додається непідходящий ел в новий масив(з такою самою назвою) якщо є то ігнорується і продовжує далі роботу 
+    this.#items = this.#items.filter(item => item !== itemToRemove);
+  }
+}
+// const storage = new Storage(["Nanitoids", "Prolonger", "Antigravitator"]);
+// console.log(storage.getItems()); // ["Nanitoids", "Prolonger", "Antigravitator"]
+// storage.addItem("Droid");
+// console.log(storage.getItems()); // ["Nanitoids", "Prolonger", "Antigravitator", "Droid"]
+// storage.removeItem("Prolonger");
+// console.log(storage.getItems()); // ["Nanitoids", "Antigravitator", "Droid"]
+// storage.removeItem("Scaner");
+// console.log(storage.getItems()); // ["Nanitoids", "Antigravitator", "Droid"]
